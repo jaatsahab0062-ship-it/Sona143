@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sona 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+.page {
+    display: none;
+    padding: 50px 20px;
+    min-height: 100vh;
+}
+
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 38px;
+}
+
+.quote {
+    font-size: 21px;
+    margin: 15px 0;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4e8a;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff2e6f;
+    transform: scale(1.05);
+}
+
+input {
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+    outline: none;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* Opening Page Welcome GIF Styling */
+.welcome-container {
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.welcome-gif {
+    width: 280px;
+    max-width: 90%;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.gif {
+    width: 260px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="sona.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 PASSWORD -->
+<div class="page active" id="page1">
+    <h1>💌 Surprise For My Sona 💌</h1>
+
+    <!-- Romantic Welcome GIF (Local File) -->
+    <div class="welcome-container">
+        <img src="welcome.gif" alt="Romantic Welcome" class="welcome-gif">
+    </div>
+
+    <p style="margin-top:20px; font-size:18px;">
+        I made something special just for you my love 🥺💖
+    </p>
+
+    <p>Enter our secret password to unlock my heart 💕</p>
+
+    <input type="password" id="password" placeholder="Enter Password">
+    <br>
+    <button onclick="checkPassword()">Open 💕</button>
+
+    <p id="error" style="margin-top:10px;"></p>
+</div>
+
+<!-- PAGE 2 LOVE -->
+<div class="page" id="page2">
+    <h1>💖 My Sweet Sona 💖</h1>
+    <div class="quote">You are the most precious part of my life 🌸</div>
+    <div class="quote">Every heartbeat whispers your name 💓</div>
+    <div class="quote">Loving you is my favorite forever 💕</div>
+
+    <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+    <br>
+    <button onclick="nextPage(3)">Next 💗</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <h1>🌷 My Strong Girl 🌷</h1>
+    <div class="quote">I know these days are painful and tiring 🥺</div>
+    <div class="quote">Please rest, drink warm water, and let me be your comfort 💞</div>
+    <div class="quote">Even during cramps and mood swings, you are my beautiful queen 👑</div>
+    <div class="quote">If I could take away your pain, I would instantly 💖</div>
+
+    <img class="gif" src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif">
+    <br>
+    <button onclick="nextPage(4)">Next 💕</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+    <h1>🐼 Us Forever 🐼</h1>
+    <div class="quote">Like Bubu & Dudu, we stay together always 🤍</div>
+    <div class="quote">Cute fights, sweet kisses, endless cuddles 💋</div>
+    <div class="quote">You are my soft place, my safe love 💞</div>
+
+    <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+    <br>
+    <button onclick="nextPage(5)">Next 💖</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+    <h1>💋 Kisses For My Sona 💋</h1>
+    <div class="quote">A forehead kiss for your stress 😘</div>
+    <div class="quote">A cheek kiss for your pain 🥺</div>
+    <div class="quote">A tight hug to make everything better 🤗</div>
+    <div class="quote">And a million soft kisses because I love you 💕</div>
+
+    <img class="gif" src="https://media.giphy.com/media/bGm9FuBCGg4SY/giphy.gif">
+    <br>
+    <button onclick="nextPage(6)">Final Page 💌</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+    <h1>💌 My Promise To You 💌</h1>
+    <div class="quote">Sona, I promise to stand by you in every mood and every moment 🤍</div>
+    <div class="quote">I will love you in your strongest days and your weakest days 💖</div>
+    <div class="quote">During smiles, tears, pain, and happiness — I am yours 💞</div>
+    <div class="quote">No matter what happens in life, I will always be there for you ❤️</div>
+    <div class="quote">Forever your person. Forever your home. 💍</div>
+
+    <img class="gif" src="https://media.giphy.com/media/od5H3PmEG5EVq/giphy.gif">
+
+    <h2 style="margin-top:20px;">Come here… big tight hug for my Sona 🤗💖</h2>
+    <h2>I Love You Always 💘</h2>
+</div>
+
+<script>
+function checkPassword() {
+    var pass = document.getElementById("password").value;
+    if(pass === "sona143") {
+        document.getElementById("page1").classList.remove("active");
+        document.getElementById("page2").classList.add("active");
+        document.getElementById("bgMusic").play();
+        startHearts();
+    } else {
+        document.getElementById("error").innerText = "Wrong password baby 🥺 Try again 💕";
+    }
+}
+
+function nextPage(pageNumber) {
+    var pages = document.getElementsByClassName("page");
+    for (var i = 0; i < pages.length; i++) {
+        pages[i].classList.remove("active");
+    }
+    document.getElementById("page" + pageNumber).classList.add("active");
+}
+
+function startHearts() {
+    setInterval(function() {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 6000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
